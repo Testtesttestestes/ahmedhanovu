@@ -34,3 +34,7 @@
 
 - `Winter 2026 Task 8 - Docker nginx report` (`scripts/task_winter_2026_docker_nginx_report.sh`): Docker, `docker pull nginx`, запуск с `-p 8080:80`, проверка `docker ps` и `curl`, создание `index.html` с именем через `docker exec`, перезапуск контейнера и кастомная страница.
 - `Winter 2026 Task 9 - mdadm RAID 1 and RAID 5 report` (`scripts/task_winter_2026_raid_report.sh`): RAID 1 `/dev/md0` из двух дисков и RAID 5 `/dev/md1` из трёх, `/proc/mdstat` во время синхронизации, `mdadm --detail`, ext4, монтирование и проверка файлов, в том числе при отказе одного диска. Диски — loop-устройства поверх файлов.
+
+## Зима 2026: восстановление Linux
+
+- [Задание 10 — диагностика и восстановление Linux](winter2026/task10-linux-recovery.md): пять практических сценариев в одноразовой ВМ. Отчёт оформляется вручную по фактическим результатам.
