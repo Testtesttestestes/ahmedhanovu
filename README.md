@@ -23,10 +23,17 @@
 
 > Для задания 1 используется подход с cloud image + cloud-init (пользователь задаётся переменной `SURNAME`, по умолчанию `Milenkov`) и формируется команда запуска VM в QEMU.
 
+## Зима 2026: sed и awk
+
+- [Практическая работа 4 — PDF](winter2026/Winter2026-Task4-Report.pdf), [полная команда sed](winter2026/Task4-commands.txt).
+- [Практическая работа 5 — PDF](winter2026/Winter2026-Task5-Report.pdf), [полные команды awk и результаты](winter2026/Task5-commands.txt).
+
+В отчётах сохранены обычные изображения терминала и добавлены страницы с копируемым текстом команд, без сокращений. Команды печатаются из тех же аргументов, с которыми они выполняются.
+
 ## Зима 2026: iptables
 
 - `Winter 2026 Task 6 - iptables basics report` (`scripts/task_winter_2026_iptables_basics_report.sh`): просмотр правил и таблиц, резервная копия `iptables-save`, очистка с политикой ACCEPT, блокировка ping с определённого IP, проверка с другой машины и удаление правила по номеру строки.
-- `Winter 2026 Task 7 - iptables firewall report` (`scripts/task_winter_2026_firewall_report.sh`): политика DROP, loopback, ESTABLISHED/RELATED, SSH, HTTP/HTTPS, ICMP с лимитом, логирование `IPTABLES-DROP` и сохранение правил. Затем проверяются SSH и веб-сервер, выводятся `iptables -L -n -v` и `dmesg | grep IPTABLES-DROP`.
+- `Winter 2026 Task 7 - iptables firewall report` (`scripts/task_winter_2026_firewall_report.sh`): политика DROP, loopback, ESTABLISHED/RELATED, SSH, HTTP/HTTPS, ICMP с лимитом, логирование `IPTABLES-DROP` и сохранение правил. Начиная с исправленной версии, каждый echo-request проходит отдельную цепочку ICMP_ECHO до общего ESTABLISHED/RELATED. Сверхлимитные запросы идут в LOG/DROP. Проверяется один обычный процесс ping и один учащённый процесс ping, а результаты сверяются со счётчиками правил. Затем проверяются SSH и веб-сервер, выводятся `iptables -L -n -v` и `dmesg | grep IPTABLES-DROP`.
 
 «ВМ» и «другая машина» здесь — два сетевых пространства имён (`netns vm` 10.200.0.1 и `netns client` 10.200.0.2), соединённые veth-парой (`scripts/task_winter_2026_netns_lib.sh`). Правила iptables применяются только внутри `netns vm`, сеть раннера не затрагивается.
 

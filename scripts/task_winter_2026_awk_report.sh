@@ -16,20 +16,27 @@ cat > "$DATA" <<'EOF'
 Дмитрий,Поддержка,7000
 EOF
 
+# Выполняем именно те же аргументы, которые печатаем в отчёте.
+show_awk() {
+  printf '$ awk -F, %s %q\n' "'$1'" "$DATA"
+  awk -F, "$1" "$DATA"
+}
 {
-  echo '$ awk -F, ... employees.csv  # сотрудники отдела Продажи'
-  awk -F, 'NR > 1 && $2 == "Продажи" { print $0 }' "$DATA"
+  echo '# Сотрудники отдела Продажи'
+  show_awk 'NR > 1 && $2 == "Продажи" { print $0 }'
   echo
-  echo '$ awk -F, ... employees.csv  # общая сумма продаж'
-  awk -F, 'NR > 1 { sum += $3 } END { print sum }' "$DATA"
+  echo '# Общая сумма продаж'
+  show_awk 'NR > 1 { sum += $3 } END { print sum }'
   echo
-  echo '$ awk -F, ... employees.csv  # средняя зарплата Маркетинга'
-  awk -F, 'NR > 1 && $2 == "Маркетинг" { sum += $3; count++ } END { printf "%.2f\n", sum / count }' "$DATA"
+  echo '# Среднее для отдела Маркетинг'
+  show_awk 'NR > 1 && $2 == "Маркетинг" { sum += $3; count++ } END { printf "%.2f\n", sum / count }'
   echo
-  echo '$ awk ... | sort -t, -k3,3nr  # продажи выше 10000'
-  awk -F, 'NR > 1 && $3 > 10000 { print $0 }' "$DATA" | sort -t, -k3,3nr
+  echo '# Продажи выше 10000, сортировка по убыванию'
+  filter='NR > 1 && $3 > 10000 { print $0 }'
+  printf '$ awk -F, %s %q | sort -t, -k3,3nr\n' "'$filter'" "$DATA"
+  awk -F, "$filter" "$DATA" | sort -t, -k3,3nr
 } > "$LOG_DIR/01_awk.txt"
-python3 scripts/text_to_png.py "$LOG_DIR/01_awk.txt" "$IMG_DIR/01_awk.png" --title "Команды awk и результаты"
+python3 scripts/text_to_png.py "$LOG_DIR/01_awk.txt" "$IMG_DIR/01_awk.png" --title "Команды awk и результаты" --font /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf
 
 python3 - "$ROOT/report.json" "$IMG_DIR/01_awk.png" "$REPORT_AUTHOR" <<'PY'
 import json, sys
@@ -51,4 +58,5 @@ manifest = {
 Path(sys.argv[1]).write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
 PY
 python3 scripts/build_pdf_report.py "$ROOT/report.json" "$ROOT/report.pdf"
+python3 scripts/append_terminal_transcript.py "$ROOT/report.pdf" "$LOG_DIR/01_awk.txt"
 echo "Winter 2026 awk PDF report generated at $ROOT/report.pdf"

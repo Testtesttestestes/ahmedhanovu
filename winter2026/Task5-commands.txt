@@ -1,0 +1,18 @@
+# Сотрудники отдела Продажи
+$ awk -F, 'NR > 1 && $2 == "Продажи" { print $0 }' reports/winter-2026-task5/employees.csv
+Мария,Продажи,25000
+Ольга,Продажи,31000
+
+# Общая сумма продаж
+$ awk -F, 'NR > 1 { sum += $3 } END { print sum }' reports/winter-2026-task5/employees.csv
+84000
+
+# Среднее для отдела Маркетинг
+$ awk -F, 'NR > 1 && $2 == "Маркетинг" { sum += $3; count++ } END { printf "%.2f\n", sum / count }' reports/winter-2026-task5/employees.csv
+10500.00
+
+# Продажи выше 10000, сортировка по убыванию
+$ awk -F, 'NR > 1 && $3 > 10000 { print $0 }' reports/winter-2026-task5/employees.csv | sort -t, -k3,3nr
+Ольга,Продажи,31000
+Мария,Продажи,25000
+Иван,Маркетинг,12000
