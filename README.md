@@ -35,6 +35,8 @@
 - `Winter 2026 Task 6 - iptables basics report` (`scripts/task_winter_2026_iptables_basics_report.sh`): просмотр правил и таблиц, резервная копия `iptables-save`, очистка с политикой ACCEPT, блокировка ping с определённого IP, проверка с другой машины и удаление правила по номеру строки.
 - `Winter 2026 Task 7 - iptables firewall report` (`scripts/task_winter_2026_firewall_report.sh`): политика DROP, loopback, ESTABLISHED/RELATED, SSH, HTTP/HTTPS, ICMP с лимитом, логирование `IPTABLES-DROP` и сохранение правил. Начиная с исправленной версии, каждый echo-request проходит отдельную цепочку ICMP_ECHO до общего ESTABLISHED/RELATED. Сверхлимитные запросы идут в LOG/DROP. Проверяется один обычный процесс ping и один учащённый процесс ping, а результаты сверяются со счётчиками правил. Затем проверяются SSH и веб-сервер, выводятся `iptables -L -n -v` и `dmesg | grep IPTABLES-DROP`.
 
+[Отчёт задания 7 после исправления](winter2026/Winter2026-Task7-Report.pdf), [проверенный запуск CI](https://github.com/Testtesttestestes/ahmedhanovu/actions/runs/51594742364): обычный ping 6/6, частый ping одним процессом 5/15 (10 пакетов отброшены). Счётчики цепочки совпали с результатом ping, SSH/HTTP/HTTPS доступны, порт 3306 заблокирован.
+
 «ВМ» и «другая машина» здесь — два сетевых пространства имён (`netns vm` 10.200.0.1 и `netns client` 10.200.0.2), соединённые veth-парой (`scripts/task_winter_2026_netns_lib.sh`). Правила iptables применяются только внутри `netns vm`, сеть раннера не затрагивается.
 
 ## Зима 2026: Docker и RAID
