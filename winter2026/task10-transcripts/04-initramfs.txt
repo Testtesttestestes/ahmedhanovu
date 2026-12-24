@@ -1,0 +1,78 @@
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-img create -f qcow2 -F qcow2 -b $LAB_ROOT/run/prepared-clean.qcow2 $LAB_ROOT/run/task10-4.qcow2
+Formatting '$LAB_ROOT/run/task10-4.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=9663676416 backing_file=$LAB_ROOT/run/prepared-clean.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+[exit 0]
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 2048 -L $LAB_ROOT/root/usr/share/qemu -bios $LAB_ROOT/root/usr/share/seabios/bios-256k.bin -display none -vga none -drive file=$LAB_ROOT/run/task10-4.qcow2,format=qcow2,if=virtio -drive file=$LAB_ROOT/run/seed.iso,format=raw,media=cdrom,readonly=on -netdev user,id=n0,hostfwd=tcp:127.0.0.1:25262-:22 -device virtio-net-pci,netdev=n0 -chardev socket,id=ser,host=127.0.0.1,port=25263,server=on,wait=off,logfile=$LAB_ROOT/run/task4-serial.log -serial chardev:ser -monitor tcp:127.0.0.1:25264,server=on,wait=off
+[QEMU started; child process pid recorded]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'uname -r; test "$(uname -r)" = 6.1.0-59-cloud-amd64; ls -lh /boot/initrd.img-6.1.0-59-cloud-amd64 /boot/initrd.img-6.1.0-47-cloud-amd64'
+6.1.0-59-cloud-amd64
+-rw-r--r-- 1 root root 7.1M Dec 24 13:39 /boot/initrd.img-6.1.0-47-cloud-amd64
+-rw-r--r-- 1 root root  14M Dec 17 04:44 /boot/initrd.img-6.1.0-59-cloud-amd64
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo grub-reboot '"'"'Advanced options for Debian GNU/Linux>Debian GNU/Linux, with Linux 6.1.0-47-cloud-amd64'"'"'; sudo grub-editenv /boot/grub/grubenv list'
+next_entry=Advanced options for Debian GNU/Linux>Debian GNU/Linux, with Linux 6.1.0-47-cloud-amd64
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'cat /proc/sys/kernel/random/boot_id'
+ccbae622-c264-4331-8139-5b3139980dea
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl reboot'
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'cat /proc/sys/kernel/random/boot_id'
+eb8048e7-1eb8-44d7-b878-aed17191ff65
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'uname -r; test "$(uname -r)" = 6.1.0-47-cloud-amd64'
+6.1.0-47-cloud-amd64
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'cat /proc/sys/kernel/random/boot_id'
+eb8048e7-1eb8-44d7-b878-aed17191ff65
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl reboot'
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'cat /proc/sys/kernel/random/boot_id'
+6ff85bc2-06b7-4c30-acbd-372b2375483a
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'uname -r; test "$(uname -r)" = 6.1.0-59-cloud-amd64'
+6.1.0-59-cloud-amd64
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo mv /boot/initrd.img-6.1.0-59-cloud-amd64 /boot/initrd.img-6.1.0-59-cloud-amd64.lab10-backup; sudo grub-reboot '"'"'Advanced options for Debian GNU/Linux>Debian GNU/Linux, with Linux 6.1.0-47-cloud-amd64'"'"'; sudo grub-editenv /boot/grub/grubenv list; test ! -f /boot/initrd.img-6.1.0-59-cloud-amd64; echo "Current initrd absent"'
+next_entry=Advanced options for Debian GNU/Linux>Debian GNU/Linux, with Linux 6.1.0-47-cloud-amd64
+Current initrd absent
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'cat /proc/sys/kernel/random/boot_id'
+6ff85bc2-06b7-4c30-acbd-372b2375483a
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl reboot'
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'cat /proc/sys/kernel/random/boot_id'
+814753ad-617d-47f4-b80f-809f48b5c3d2
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'uname -r; test "$(uname -r)" = 6.1.0-47-cloud-amd64'
+6.1.0-47-cloud-amd64
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo mv /boot/initrd.img-6.1.0-59-cloud-amd64.lab10-backup /boot/initrd.img-6.1.0-59-cloud-amd64; ls -l /boot/initrd.img-6.1.0-59-cloud-amd64'
+-rw-r--r-- 1 root root 14599596 Dec 17 04:44 /boot/initrd.img-6.1.0-59-cloud-amd64
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'cat /proc/sys/kernel/random/boot_id'
+814753ad-617d-47f4-b80f-809f48b5c3d2
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl reboot'
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'cat /proc/sys/kernel/random/boot_id'
+46514430-cde9-40f1-842d-fb203a1de350
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'uname -r; test "$(uname -r)" = 6.1.0-59-cloud-amd64'
+6.1.0-59-cloud-amd64
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25262 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl poweroff'
+[exit 0]
+[QEMU exit 0]
+PASS scenario 10.4

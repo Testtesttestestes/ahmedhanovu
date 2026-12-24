@@ -1,0 +1,46 @@
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-img create -f qcow2 -F qcow2 -b $LAB_ROOT/run/prepared-clean.qcow2 $LAB_ROOT/run/task10-3.qcow2
+Formatting '$LAB_ROOT/run/task10-3.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=9663676416 backing_file=$LAB_ROOT/run/prepared-clean.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+[exit 0]
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 2048 -L $LAB_ROOT/root/usr/share/qemu -bios $LAB_ROOT/root/usr/share/seabios/bios-256k.bin -display none -vga none -drive file=$LAB_ROOT/run/task10-3.qcow2,format=qcow2,if=virtio -drive file=$LAB_ROOT/run/seed.iso,format=raw,media=cdrom,readonly=on -netdev user,id=n0,hostfwd=tcp:127.0.0.1:25252-:22 -device virtio-net-pci,netdev=n0 -chardev socket,id=ser,host=127.0.0.1,port=25253,server=on,wait=off,logfile=$LAB_ROOT/run/task3-serial.log -serial chardev:ser -monitor tcp:127.0.0.1:25254,server=on,wait=off
+[QEMU started; child process pid recorded]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo passwd -S root; sudo sshd -T | grep '"'"'^permitrootlogin '"'"''
+root L 2026-12-17 0 99999 7 -1
+permitrootlogin without-password
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo useradd -m -s /bin/bash labrecover'
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'printf '"'"'%s\n'"'"' '"'"'labrecover ALL=(ALL) NOPASSWD: /usr/bin/id'"'"' | sudo tee /etc/sudoers.d/labrecover; sudo chmod 0440 /etc/sudoers.d/labrecover; sudo visudo -cf /etc/sudoers.d/labrecover'
+labrecover ALL=(ALL) NOPASSWD: /usr/bin/id
+/etc/sudoers.d/labrecover: parsed OK
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo passwd -l labrecover; sudo passwd -S labrecover'
+passwd: password changed.
+labrecover L 2026-12-24 0 99999 7 -1
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo chpasswd'
+[stdin supplied; secret data not recorded]
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo passwd -S labrecover'
+labrecover P 2026-12-24 0 99999 7 -1
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo passwd -S root; sudo sshd -T | grep '"'"'^permitrootlogin '"'"''
+root L 2026-12-17 0 99999 7 -1
+permitrootlogin without-password
+[exit 0]
+(guest console) login: labrecover
+[enter authorized temporary password; not recorded]
+(guest console) $ whoami; sudo -n /usr/bin/id -u
+~$ 
+labrecover@recovery-lab:~$ whoami; sudo -n /usr/bin/id -u; printf '\n__LAB10_%s__:%s\n' 'DONE' "$?"
+labrecover
+0
+
+__LAB10_DONE__:0
+
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25252 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl poweroff'
+[exit 0]
+[QEMU exit 0]
+PASS scenario 10.3

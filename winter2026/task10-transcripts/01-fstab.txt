@@ -1,0 +1,96 @@
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 2048 -L $LAB_ROOT/root/usr/share/qemu -bios $LAB_ROOT/root/usr/share/seabios/bios-256k.bin -display none -vga none -drive file=$LAB_ROOT/run/task10-1.qcow2,format=qcow2,if=virtio -drive file=$LAB_ROOT/run/seed.iso,format=raw,media=cdrom,readonly=on -netdev user,id=n0,hostfwd=tcp:127.0.0.1:25232-:22 -device virtio-net-pci,netdev=n0 -chardev socket,id=ser,host=127.0.0.1,port=25233,server=on,wait=off,logfile=$LAB_ROOT/run/task1-resume-serial.log -serial chardev:ser -monitor tcp:127.0.0.1:25234,server=on,wait=off
+[QEMU started; child process pid recorded]
+proc-sys-fs-binfmt…ecutable File Formats File System.
+[  OK  ] Finished systemd-binfmt.se… Set Up Additional Binary Formats.
+[  OK  ] Finished systemd-tmpfiles-…eate System Files and Directories.
+[   26.060209] audit: type=1400 audit(1798120035.328:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/usr/lib/NetworkManager/nm-dhcp-client.action" pid=370 comm="apparmor_parser"
+[   26.061177] audit: type=1400 audit(1798120035.328:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/usr/lib/NetworkManager/nm-dhcp-helper" pid=370 comm="apparmor_parser"
+[   26.062614] audit: type=1400 audit(1798120035.328:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/usr/lib/connman/scripts/dhclient-script" pid=370 comm="apparmor_parser"
+[   26.064112] audit: type=1400 audit(1798120035.328:11): apparmor="STATUS" operation="profile_load" profile="unconfined" name="/{,usr/}sbin/dhclient" pid=370 comm="apparmor_parser"
+         Starting systemd-resolved.…e - Network Name Resolution...
+[   26.091223] kvm: Nested Virtualization enabled
+[   26.091763] SVM: kvm: Nested Paging enabled
+[   26.092183] SVM: Virtual GIF supported
+[   26.092315] SVM: PMU virtualization is disabled
+         Starting systemd-timesyncd… - Network Time Synchronization...
+         Starting systemd-update-ut…rd System Boot/Shutdown in UTMP...
+[  OK  ] Finished apparmor.service - Load AppArmor profiles.
+[  OK  ] Finished systemd-update-ut…cord System Boot/Shutdown in UTMP.
+[   26.790273] hrtimer: interrupt took 11231380 ns
+         Starting systemd-update-ut… Record Runlevel Change in UTMP...
+[  OK  ] Finished systemd-update-ut… - Record Runlevel Change in UTMP.
+[  OK  ] Started systemd-timesyncd.…0m - Network Time Synchronization.
+[  OK  ] Reached target time-set.target - System Time Set.
+[  OK  ] Started systemd-resolved.s…ice - Network Name Resolution.
+[  OK  ] Reached target nss-lookup.…m - Host and Network Name Lookups.
+You are in emergency mode. After logging in, type "journalctl -xb" to view
+system logs, "systemctl reboot" to reboot, "systemctl default" or "exit"
+to boot into default mode.
+Give root password for maintenance
+(or press Control-D to continue): 
+[enter authorized temporary root password; not recorded]
+[   31.901199] cloud-init[385]: Cloud-init v. 22.4.2 running 'init-local' at Thu, 24 Dec 2026 13:47:20 +0000. Up 31.54 seconds.
+
+root@recovery-lab:
+(guest console) $ journalctl -xb --no-pager | grep -E 'Timed out waiting for device|Dependency failed|emergency.target' | tail -10
+~# journalctl -xb --no-pager | grep -E 'Timed out waiting for device|Dependency failed|emergency.target' | tail -10; printf '\n__LAB10_%s__:%s\n' 'DONE' "$?"
+Dec 24 13:47:13 recovery-lab systemd[1]: Timed out waiting for device dev-disk-by\x2duuid-00000000\x2d0000\x2d0000\x2d0000\x2d000000000010.device - /dev/disk/by-uuid/00000000-0000-0000-0000-000000000010.
+Dec 24 13:47:13 recovery-lab systemd[1]: Dependency failed for mnt-lab\x2ddata.mount - /mnt/lab-data.
+Dec 24 13:47:13 recovery-lab systemd[1]: Dependency failed for local-fs.target - Local File Systems.
+Dec 24 13:47:14 recovery-lab systemd[1]: Reached target emergency.target - Emergency Mode.
+░░ Subject: A start job for unit emergency.target has finished successfully
+░░ A start job for unit emergency.target has finished successfully.
+
+__LAB10_DONE__:0
+
+[exit 0]
+(guest console) $ mount -o remount,rw /
+root@recovery-lab:~# mount -o remount,rw /; printf '\n__LAB10_%s__:%s\n' 'DONE' "$?"
+[   33.198406] EXT4-fs (vda1): re-mounted. Quota mode: none.
+
+__LAB10_DONE__:0
+root@recovery-lab:~# 
+[exit 0]
+(guest console) $ sed -i '\|/dev/disk/by-uuid/00000000-0000-0000-0000-000000000010|d' /etc/fstab
+sed -i '\|/dev/disk/by-uuid/00000000-0000-0000-0000-000000000010|d' /etc/fstab; printf '\n__LAB10_%s__:%s\n' 'DONE' "$?"
+
+__LAB10_DONE__:0
+
+[exit 0]
+(guest console) $ printf '%s\n' 'tmpfs /mnt/lab-data tmpfs size=8M,nodev,nosuid 0 0' >> /etc/fstab; tail -n 1 /etc/fstab
+printf '%s\n' 'tmpfs /mnt/lab-data tmpfs size=8M,nodev,nosuid 0 0' >> /etc/fstab; tail -n 1 /etc/fstab; printf '\n__LAB10_%s__:%s\n' 'DONE' "$?"
+root@recovery-lab:~# printf '%s\n' 'tmpfs /mnt/lab-data tmpfs size=8M,nodev,nosuid 0 0' >> /etc/fstab; tail -n 1 /etc/fstab; printf '\n__LAB10_%s__:%s\n' 'DONE' "$?"
+tmpfs /mnt/lab-data tmpfs size=8M,nodev,nosuid 0 0
+
+__LAB10_DONE__:0
+root@recovery-lab:~# 
+[exit 0]
+(guest console) $ passwd -l root; passwd -S root
+passwd -l root; passwd -S root; printf '\n__LAB10_%s__:%s\n' 'DONE' "$?"
+passwd: password changed.
+root L 2026-12-24 0 99999 7 -1
+
+__LAB10_DONE__:0
+
+[exit 0]
+(guest console) $ sync
+root@recovery-lab:~# sync; printf '\n__LAB10_%s__:%s\n' 'DONE' "$?"
+
+__LAB10_DONE__:0
+
+[exit 0]
+(qemu-monitor) system_reset
+ssysyssystsystesystemsystem_system_rsystem_resystem_ressystem_resesystem_reset
+(qemu) 
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25232 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25232 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'findmnt -no TARGET,SOURCE,FSTYPE /mnt/lab-data; systemctl is-system-running; sudo passwd -S root; sudo sshd -T | grep '"'"'^permitrootlogin '"'"''
+/mnt/lab-data tmpfs  tmpfs
+starting
+root L 2026-12-24 0 99999 7 -1
+permitrootlogin without-password
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25232 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl poweroff'
+[exit 0]
+[QEMU exit 0]
+PASS scenario 10.1

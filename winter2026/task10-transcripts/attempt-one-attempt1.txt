@@ -1,0 +1,38 @@
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-img create -f qcow2 -F qcow2 -b $LAB_ROOT/run/prepared-clean.qcow2 $LAB_ROOT/run/task10-1.qcow2
+Formatting '$LAB_ROOT/run/task10-1.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=9663676416 backing_file=$LAB_ROOT/run/prepared-clean.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+[exit 0]
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 2048 -L $LAB_ROOT/root/usr/share/qemu -bios $LAB_ROOT/root/usr/share/seabios/bios-256k.bin -display none -vga none -drive file=$LAB_ROOT/run/task10-1.qcow2,format=qcow2,if=virtio -drive file=$LAB_ROOT/run/seed.iso,format=raw,media=cdrom,readonly=on -netdev user,id=n0,hostfwd=tcp:127.0.0.1:25232-:22 -device virtio-net-pci,netdev=n0 -chardev socket,id=ser,host=127.0.0.1,port=25233,server=on,wait=off,logfile=$LAB_ROOT/run/task1-serial.log -serial chardev:ser -monitor tcp:127.0.0.1:25234,server=on,wait=off
+[QEMU started; child process pid recorded]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25232 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25232 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo cp -a /etc/fstab /etc/fstab.lab10.backup; sudo mkdir -p /mnt/lab-data'
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25232 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'printf '"'"'%s\n'"'"' '"'"'/dev/disk/by-uuid/00000000-0000-0000-0000-000000000010 /mnt/lab-data ext4 defaults,x-systemd.device-timeout=8s 0 0'"'"' | sudo tee -a /etc/fstab; tail -n 1 /etc/fstab'
+/dev/disk/by-uuid/00000000-0000-0000-0000-000000000010 /mnt/lab-data ext4 defaults,x-systemd.device-timeout=8s 0 0
+/dev/disk/by-uuid/00000000-0000-0000-0000-000000000010 /mnt/lab-data ext4 defaults,x-systemd.device-timeout=8s 0 0
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25232 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl reboot'
+[exit 0]
+
+[serial console observed before interrupted attempt]
+You are in emergency mode. After logging in, type "journalctl -xb" to view
+system logs, "systemctl reboot" to reboot, "systemctl default" or "exit"
+to boot into default mode.
+
+Cannot open access to console, the root account is locked.
+See sulogin(8) man page for more details.
+
+Press Enter to continue.
+[   52.220902] sr 0:0:0:0: Attached scsi generic sg0 type 5
+[   52.225037] sr 1:0:0:0: Attached scsi generic sg1 type 5
+[   53.842707] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input2
+[   53.914418] ACPI: button: Power Button [PWRF]
+[   54.977217] cryptd: max_cpu_qlen set to 1000
+[   55.856134] AVX2 version of gcm_enc/dec engaged.
+[   55.870964] AES CTR mode by8 optimization enabled
+[   59.644275] kvm: Nested Virtualization enabled
+[   59.644920] SVM: kvm: Nested Paging enabled
+[   59.645833] SVM: Virtual GIF supported
+[   59.646237] SVM: PMU virtualization is disabled
+
+[attempt stopped: root account locked]

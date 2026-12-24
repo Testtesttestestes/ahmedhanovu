@@ -1,0 +1,161 @@
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-img create -f qcow2 -F qcow2 -b $LAB_ROOT/run/prepared-clean.qcow2 $LAB_ROOT/run/task10-2.qcow2
+Formatting '$LAB_ROOT/run/task10-2.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=9663676416 backing_file=$LAB_ROOT/run/prepared-clean.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+[exit 0]
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-io -f qcow2 -c 'write -P 0 0 4M' -c 'read -P 0 0 4M' $LAB_ROOT/run/task10-2.qcow2
+wrote 4194304/4194304 bytes at offset 0
+4 MiB, 1 ops; 00.03 sec (155.137 MiB/sec and 38.7841 ops/sec)
+read 4194304/4194304 bytes at offset 0
+4 MiB, 1 ops; 00.00 sec (8.011 GiB/sec and 2050.8572 ops/sec)
+[exit 0]
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 2048 -L $LAB_ROOT/root/usr/share/qemu -bios $LAB_ROOT/root/usr/share/seabios/bios-256k.bin -display none -vga std -drive file=$LAB_ROOT/run/task10-2.qcow2,format=qcow2,if=virtio -drive file=$LAB_ROOT/run/seed.iso,format=raw,media=cdrom,readonly=on -boot order=c,strict=on -netdev user,id=n0,hostfwd=tcp:127.0.0.1:25242-:22 -device virtio-net-pci,netdev=n0 -chardev socket,id=ser,host=127.0.0.1,port=25243,server=on,wait=off,logfile=$LAB_ROOT/run/broken2-serial.log -serial chardev:ser -monitor tcp:127.0.0.1:25244,server=on,wait=off
+[QEMU started; child process pid recorded]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25242 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+Connection timed out during banner exchange
+[exit 255]
+[broken disk unavailable over SSH; serial output]
+
+(qemu-monitor) screendump $LAB_ROOT/run/task2-broken.ppm
+(qemu) sscscrscrescreescreenscreendscreenduscreendumscreendumpscreendump screendump /screendump /wscreendump /woscreendump /worscreendump /workscreendump /worksscreendump /workspscreendump /workspascreendump /workspacscreendump /workspacescreendump /workspace/screendump /workspace/sscreendump /workspace/scscreendump /workspace/scrscreendump /workspace/scrascreendump /workspace/scratscreendump /workspace/scratcscreendump /workspace/scratchscreendump /workspace/scratch/screendump /workspace/scratch/1screendump /workspace/scratch/15screendump /workspace/scratch/158screendump /workspace/scratch/1583screendump /workspace/scratch/1583fscreendump /workspace/scratch/1583ffscreendump /workspace/scratch/1583ffascreendump /workspace/scratch/1583ffa4screendump /workspace/scratch/1583ffa47screendump /workspace/scratch/1583ffa47escreendump /workspace/scratch/1583ffa47e9screendump /workspace/scratch/1583ffa47e91screendump /workspace/scratch/1583ffa47e91/screendump /workspace/scratch/1583ffa47e91/wscreendump /workspace/scratch/1583ffa47e91/wiscreendump /workspace/scratch/1583ffa47e91/winscreendump /workspace/scratch/1583ffa47e91/wintscreendump /workspace/scratch/1583ffa47e91/wintescreendump /workspace/scratch/1583ffa47e91/winterscreendump /workspace/scratch/1583ffa47e91/winter2screendump /workspace/scratch/1583ffa47e91/winter20screendump /workspace/scratch/1583ffa47e91/winter202screendump /workspace/scratch/1583ffa47e91/winter2026screendump /workspace/scratch/1583ffa47e91/winter2026-screendump /workspace/scratch/1583ffa47e91/winter2026-fscreendump /workspace/scratch/1583ffa47e91/winter2026-fiscreendump /workspace/scratch/1583ffa47e91/winter2026-fixscreendump /workspace/scratch/1583ffa47e91/winter2026-fixescreendump /workspace/scratch/1583ffa47e91/winter2026-fixesscreendump /workspace/scratch/1583ffa47e91/winter2026-fixes/screendump /workspace/scratch/1583ffa47e91/winter2026-fixes/qscreendump /workspace/scratch/1583ffa47e91/winter2026-fixes/qescreendump /workspace/scratch/1583ffa47e91/winter2026-fixes/qem
+$ tesseract $LAB_ROOT/run/task2-broken.ppm stdout
+Boot failed: Could not read from CDROM (code 0004)
+Booting from DUD/CD...
+
+Boot failed: Could not read from CDROM (code 0003)
+Booting from ROM...
+
+iPXE (PCI 00:63.0) starting execution...ok
+
+iPXE initialising devices...
+
+iPXE 1.21.1+git20250501.dad2@602+dfsg-1 -- Open Source Network Boot Firmuare —~
+https ://ipxe org
+
+Features: ULAN DNS HTTP HTTPS iSCSI NFS TFTP AOE ELF MBOOT PXE bzImage Menu PXEX
+T
+
+net@: 52:54:00:12:34:56 using virtio-net on 0000:00:03.0 (Ethernet) Copen]
+[Link:up, TX:@ TXE:@ RX:@ RXE:01
+
+Configuring (net® 52:54:00:12:34:56)
+netO: 10.0.2.15/255.255.255.0 gu 10.0.2.2.
+netO: fecO re 3456/64 gu feBO::2
+netO: feBO 456/64
+
+Nothing to boot: No such file or directory (https://ipxe .org/2d03e13b)
+No more network devices
+
+ok
+
+No bootable device.
+Estimating resolution as 132
+Detected 25 diacritics
+Warning:guessing pitch as xheight on row 1, block 5
+[exit 0]
+(qemu-monitor) quit
+qququiquit
+
+[QEMU exit 0]
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-img create -f qcow2 -F qcow2 -b $LAB_ROOT/run/prepared-clean.qcow2 $LAB_ROOT/run/task10-2-rescue.qcow2
+Formatting '$LAB_ROOT/run/task10-2-rescue.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=9663676416 backing_file=$LAB_ROOT/run/prepared-clean.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+[exit 0]
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 2048 -L $LAB_ROOT/root/usr/share/qemu -bios $LAB_ROOT/root/usr/share/seabios/bios-256k.bin -display none -vga none -drive file=$LAB_ROOT/run/task10-2-rescue.qcow2,format=qcow2,if=virtio -drive file=$LAB_ROOT/run/seed.iso,format=raw,media=cdrom,readonly=on -drive file=$LAB_ROOT/run/task10-2.qcow2,format=qcow2,if=virtio -netdev user,id=n0,hostfwd=tcp:127.0.0.1:25242-:22 -device virtio-net-pci,netdev=n0 -chardev socket,id=ser,host=127.0.0.1,port=25243,server=on,wait=off,logfile=$LAB_ROOT/run/rescue2-serial.log -serial chardev:ser -monitor tcp:127.0.0.1:25244,server=on,wait=off
+[QEMU started; child process pid recorded]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25242 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25242 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'findmnt -no SOURCE /; lsblk -o NAME,START,SIZE,FSTYPE,MOUNTPOINTS; test "$(findmnt -no SOURCE /)" = /dev/vda1; test -b /dev/vdb; test ! -d /sys/firmware/efi; echo BIOS'
+/dev/vda1
+NAME     START  SIZE FSTYPE  MOUNTPOINTS
+sr0             366K iso9660 
+sr1            1024M         
+vda               9G         
+├─vda1  262144  8.9G ext4    /
+├─vda14   2048    3M         
+└─vda15   8192  124M vfat    /boot/efi
+vdb               9G         
+BIOS
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25242 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo gdisk -l /dev/vdb'
+GPT fdisk (gdisk) version 1.0.9
+
+Partition table scan:
+  MBR: not present
+  BSD: not present
+  APM: not present
+  GPT: damaged
+
+Found invalid MBR and corrupt GPT. What do you want to do? (Using the
+GPT MAY permit recovery of GPT data.)
+ 1 - Use current GPT
+ 2 - Create blank GPT
+
+Your answer: 
+Caution: invalid main GPT header, but valid backup; regenerating main header
+from backup!
+
+Warning: Invalid CRC on main header data; loaded backup partition table.
+Warning! Main and backup partition tables differ! Use the 'c' and 'e' options
+on the recovery & transformation menu to examine the two tables.
+
+Warning! Main partition table CRC mismatch! Loaded backup partition table
+instead of main partition table!
+
+Warning! One or more CRCs don't match. You should repair the disk!
+Main header: ERROR
+Backup header: OK
+Main partition table: ERROR
+Backup partition table: OK
+[exit 5]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25242 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'printf '"'"'w\ny\n'"'"' | sudo gdisk /dev/vdb'
+GPT fdisk (gdisk) version 1.0.9
+
+Partition table scan:
+  MBR: not present
+  BSD: not present
+  APM: not present
+  GPT: damaged
+
+Found invalid MBR and corrupt GPT. What do you want to do? (Using the
+GPT MAY permit recovery of GPT data.)
+ 1 - Use current GPT
+ 2 - Create blank GPT
+
+Your answer: 
+Command (? for help): b	back up GPT data to a file
+c	change a partition's name
+d	delete a partition
+i	show detailed information on a partition
+l	list known partition types
+n	add a new partition
+o	create a new empty GUID partition table (GPT)
+p	print the partition table
+q	quit without saving changes
+r	recovery and transformation options (experts only)
+s	sort partitions
+t	change a partition's type code
+v	verify disk
+w	write table to disk and exit
+x	extra functionality (experts only)
+?	print this menu
+
+Command (? for help): 
+Caution: invalid main GPT header, but valid backup; regenerating main header
+from backup!
+
+Warning: Invalid CRC on main header data; loaded backup partition table.
+Warning! Main and backup partition tables differ! Use the 'c' and 'e' options
+on the recovery & transformation menu to examine the two tables.
+
+Warning! Main partition table CRC mismatch! Loaded backup partition table
+instead of main partition table!
+
+Warning! One or more CRCs don't match. You should repair the disk!
+Main header: ERROR
+Backup header: OK
+Main partition table: ERROR
+Backup partition table: OK
+[exit 5]
+FAIL: Command '['ssh', '-F', '/dev/null', '-i', '$LAB_ROOT/run/labkey', '-p', '25242', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'LogLevel=ERROR', '-o', 'ConnectTimeout=5', 'labadmin@127.0.0.1', "printf 'w\\ny\\n' | sudo gdisk /dev/vdb"]' returned non-zero exit status 5.
+(qemu-monitor) quit
+qququiquit
+
+[QEMU exit 0]

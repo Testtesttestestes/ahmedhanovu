@@ -1,0 +1,18 @@
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 2048 -L $LAB_ROOT/root/usr/share/qemu -bios $LAB_ROOT/root/usr/share/seabios/bios-256k.bin -display none -vga none -drive file=$LAB_ROOT/run/task10-1.qcow2,format=qcow2,if=virtio -drive file=$LAB_ROOT/run/seed.iso,format=raw,media=cdrom,readonly=on -netdev user,id=n0,hostfwd=tcp:127.0.0.1:25282-:22 -device virtio-net-pci,netdev=n0 -chardev socket,id=ser,host=127.0.0.1,port=25283,server=on,wait=off,logfile=$LAB_ROOT/run/task1-final-check-serial.log -serial chardev:ser -monitor tcp:127.0.0.1:25284,server=on,wait=off
+[QEMU started; child process pid recorded]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25282 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25282 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'systemctl is-system-running --wait'
+running
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25282 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'findmnt -no TARGET,SOURCE,FSTYPE /mnt/lab-data; systemctl is-active multi-user.target; systemctl is-active emergency.target; sudo passwd -S root; sudo sshd -T | grep '"'"'^permitrootlogin '"'"''
+/mnt/lab-data tmpfs  tmpfs
+active
+inactive
+root L 2026-12-24 0 99999 7 -1
+permitrootlogin without-password
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25282 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl poweroff'
+[exit 0]
+[QEMU exit 0]
+PASS scenario 10.1 final multi-user and emergency target check

@@ -1,0 +1,51 @@
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-img create -f qcow2 -F qcow2 -b $LAB_ROOT/run/prepared-clean.qcow2 $LAB_ROOT/run/task10-5.qcow2
+Formatting '$LAB_ROOT/run/task10-5.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=9663676416 backing_file=$LAB_ROOT/run/prepared-clean.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+[exit 0]
+$ $LAB_ROOT/root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path $LAB_ROOT/root/usr/lib/x86_64-linux-gnu $LAB_ROOT/root/usr/bin/qemu-system-x86_64 -accel tcg -cpu max -smp 2 -m 2048 -L $LAB_ROOT/root/usr/share/qemu -bios $LAB_ROOT/root/usr/share/seabios/bios-256k.bin -display none -vga none -drive file=$LAB_ROOT/run/task10-5.qcow2,format=qcow2,if=virtio -drive file=$LAB_ROOT/run/seed.iso,format=raw,media=cdrom,readonly=on -netdev user,id=n0,hostfwd=tcp:127.0.0.1:25272-:22 -device virtio-net-pci,netdev=n0 -chardev socket,id=ser,host=127.0.0.1,port=25273,server=on,wait=off,logfile=$LAB_ROOT/run/task5-serial.log -serial chardev:ser -monitor tcp:127.0.0.1:25274,server=on,wait=off
+[QEMU started; child process pid recorded]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25272 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 true
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25272 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'printf '"'"'%s\n'"'"' '"'"'[Unit]'"'"' '"'"'Description=Task 10 diagnostic service'"'"' '"'"'[Service]'"'"' '"'"'Type=oneshot'"'"' '"'"'ExecStart=/bin/false'"'"' '"'"'RemainAfterExit=yes'"'"' | sudo tee /etc/systemd/system/lab10-demo.service; sudo systemctl daemon-reload'
+[Unit]
+Description=Task 10 diagnostic service
+[Service]
+Type=oneshot
+ExecStart=/bin/false
+RemainAfterExit=yes
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25272 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl start lab10-demo.service'
+Job for lab10-demo.service failed because the control process exited with error code.
+See "systemctl status lab10-demo.service" and "journalctl -xeu lab10-demo.service" for details.
+[exit 1]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25272 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'systemctl --failed --no-pager; sudo journalctl -b -u lab10-demo.service --no-pager -n 12'
+  UNIT               LOAD   ACTIVE SUB    DESCRIPTION
+● lab10-demo.service loaded failed failed Task 10 diagnostic service
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+1 loaded units listed.
+Dec 24 13:42:00 recovery-lab systemd[1]: Starting lab10-demo.service - Task 10 diagnostic service...
+Dec 24 13:42:00 recovery-lab systemd[1]: lab10-demo.service: Main process exited, code=exited, status=1/FAILURE
+Dec 24 13:42:00 recovery-lab systemd[1]: lab10-demo.service: Failed with result 'exit-code'.
+Dec 24 13:42:00 recovery-lab systemd[1]: Failed to start lab10-demo.service - Task 10 diagnostic service.
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25272 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo sed -i '"'"'s|^ExecStart=/bin/false$|ExecStart=/bin/true|'"'"' /etc/systemd/system/lab10-demo.service; sudo systemctl daemon-reload; sudo systemctl reset-failed lab10-demo.service; sudo systemctl start lab10-demo.service'
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25272 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'systemctl is-active lab10-demo.service; systemctl status lab10-demo.service --no-pager; systemctl --failed --no-pager'
+active
+● lab10-demo.service - Task 10 diagnostic service
+     Loaded: loaded (/etc/systemd/system/lab10-demo.service; static)
+     Active: active (exited) since Thu 2026-12-24 13:42:11 UTC; 1s ago
+    Process: 585 ExecStart=/bin/true (code=exited, status=0/SUCCESS)
+   Main PID: 585 (code=exited, status=0/SUCCESS)
+        CPU: 24ms
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25272 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'test "$(systemctl is-active lab10-demo.service)" = active; ! systemctl --failed --no-legend | grep -q lab10-demo.service'
+[exit 0]
+$ ssh -F /dev/null -i $LAB_ROOT/run/labkey -p 25272 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 labadmin@127.0.0.1 'sudo systemctl poweroff'
+[exit 0]
+[QEMU exit 0]
+PASS scenario 10.5
